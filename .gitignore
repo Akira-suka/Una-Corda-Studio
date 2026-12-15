@@ -44,3 +44,6 @@ presets/
 recordings/
 takes/
 backups/
+
+# Local Steinberg C API header
+native/steinberg/*.h
