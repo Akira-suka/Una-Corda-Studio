@@ -153,10 +153,11 @@ def _record_styles(root, style, images):
         button_style = name + ".TButton"
         style.layout(button_style, [(part, {"sticky": "nswe", "children": [
             ("Button.padding", {"sticky": "nswe", "children": [("Button.label", {"sticky": ""})]})]})])
-        style.configure(button_style, width=0, padding=(12, 6, 12, 8), foreground=INK if recording else PAPER,
+        caption = INK if recording else "#50241c"
+        style.configure(button_style, width=0, padding=(12, 6, 12, 8), foreground=caption,
                         background=BG, font=(F, 10))
         style.map(button_style, background=[("!disabled", BG), ("disabled", BG)],
-                  foreground=[("disabled", "#58554e"), ("!disabled", INK if recording else PAPER)])
+                  foreground=[("disabled", "#58554e"), ("!disabled", caption)])
 
 
 def setup_theme(root):
@@ -267,15 +268,15 @@ class PaperDesk(tk.Canvas):
                                  ("disabled", disabled if name == "play" else clear),
                                  ("pressed", pressed), ("focus", focus), ("active", hover),
                                  border=9, padding=0, sticky="nsew")
-        self.brand = tk.PhotoImage(master=self, file=ASSETS / "brand.png").subsample(3)
+        self.brand = tk.PhotoImage(master=self, file=ASSETS / "brand.png")
         # The windowed music editor covers the centre. Paint the four visible
         # paper margins and the eight edges/corners of its translucent frame.
         self.paper_margins = [self.create_image(0, 0, anchor="nw") for _ in range(4)]
         self.glass_edges = [self.create_image(0, 0, anchor="nw") for _ in range(8)]
         self._pieces = {}
         self.create_image(22, self.header_y, anchor="w", image=self.brand, tags="brand")
-        wordmark = self.create_text(78, self.header_y, anchor="w", text="Una Corda",
-                                    fill=PAPER, font=("Georgia", 25, "italic"), tags="brand")
+        self.wordmark = tk.PhotoImage(master=self, file=ASSETS / "wordmark.png")
+        wordmark = self.create_image(78, self.header_y, anchor="w", image=self.wordmark, tags="brand")
         self.brand_end = self.bbox(wordmark)[2]
         self.status_line = self.create_text(0, 0, anchor="w", fill=MUTED, font=(F, 9))
         self.preparation_brush = tk.PhotoImage(master=self, file=ASSETS / "preparation-strip.png")

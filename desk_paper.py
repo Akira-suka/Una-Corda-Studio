@@ -23,6 +23,27 @@ def roll_papers(master):
             for tint in ("ivory", "ash")]
 
 
+def _fit_mark(root, source, height):
+    """Keep the piano on its original pixel grid while allowing the orbit past its right edge."""
+    level = source.height()
+    if height == level:
+        return source
+    # Separate the two 10-unit margins from the 105 x 130 piano. Scaling all
+    # columns in one pass would shift key and string samples at fractional DPI.
+    original = round(level * 105 / 130)
+    inset = (source.width() - original) // 2
+    width = max(1, round(height * 105 / 130))
+    pad = round(height / 13)
+    stamp = tk.PhotoImage(master=root, width=width + 2 * pad, height=height)
+    body = fit_sprite(root, source, (inset, 0, original, level), width, height)
+    root.tk.call(stamp, "copy", body, "-to", pad, 0, "-compositingrule", "set")
+    if pad:
+        # The opposite margin is unprinted. It keeps the body centred on the window.
+        arc = fit_sprite(root, source, (inset + original, 0, inset, level), pad, height)
+        root.tk.call(stamp, "copy", arc, "-to", pad + width, 0, "-compositingrule", "set")
+    return stamp
+
+
 def centered_mark(master):
     """Return the shared image and its window-relative top left in this widget."""
     root = master.winfo_toplevel()
@@ -36,9 +57,7 @@ def centered_mark(master):
         if source is None or source.height() != level:
             source = root._mark_source = tk.PhotoImage(
                 master=root, file=_ASSETS / "watermark" / f"{level}.png", format="png -alpha 0.095")
-        width = max(1, round(height * 105 / 130))
-        mark = root._center_mark = (source if height == level else
-                                    fit_sprite(root, source, (0, 0, source.width(), level), width, height))
+        mark = root._center_mark = _fit_mark(root, source, height)
     x = root.winfo_rootx() - master.winfo_rootx() + (root.winfo_width() - mark.width()) // 2
     y = root.winfo_rooty() - master.winfo_rooty() + (root.winfo_height() - height) // 2
     return mark, x, y

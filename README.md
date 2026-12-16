@@ -1,3 +1,5 @@
+<a href="assets/brand.svg"><img src="assets/icon.png" alt="Una Corda" width="64" height="64" align="right"></a>
+
 # Una Corda Studio
 
 面向 Windows 的单轨钢琴工作站。连接 MIDI 键盘即可练习，录下的演奏可以在钢琴卷帘中修改，再离线渲染成音频。

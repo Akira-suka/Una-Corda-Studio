@@ -70,11 +70,19 @@ class DeskScalingTest(unittest.TestCase):
             view = app.waterfall
             mark, x, y = centered_mark(view)
             self.assertEqual(mark.height(), round(h * .30))
-            self.assertAlmostEqual(mark.width() / mark.height(), 105 / 130, places=2)
+            pad = round(mark.height() / 13)
+            body_width = mark.width() - 2 * pad
+            self.assertAlmostEqual(body_width / mark.height(), 105 / 130, places=2)
+            self.assertEqual(body_width, round(mark.height() * 105 / 130))
+            self.assertTrue(any(not mark.transparency_get(mx, my)
+                                for mx in range(pad + body_width, mark.width())
+                                for my in range(mark.height() * 44 // 100, mark.height() * 56 // 100)))
+            self.assertTrue(all(mark.transparency_get(mark.width() - 1, my)
+                                for my in range(mark.height())))
             left, top = view._plane_x, view._stage[0]
             # The mark's left spine must be visible on the real cached ink sheet.
             # Skip dotted grid pixels while comparing against undecorated paper.
-            sx = x + round(mark.width() * .055)
+            sx = x + pad + round(body_width * .055)
             sy = y + mark.height() // 2
             sx += (sx-left) % 5 == 0
             sy += (sy-top) % 5 == 0

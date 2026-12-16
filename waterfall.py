@@ -401,10 +401,10 @@ class RecordingWaterfall(tk.Canvas):
         self._paper_margin(0, top, left, h-top)
         self._paper_margin(right, top, w-right, h-top)
         self._paper_margin(left, key_end, right-left, h-key_end)
-        self._count_id = self.create_text(left, 28, anchor="w", fill="#746f65",
+        self._count_id = self.create_text(left, 28, anchor="w", fill="#625f57",
                                           font=("Microsoft YaHei UI", 9))
         self._hover_pitch = None
-        self._pitch_id = self.create_text(left + 110, 28, anchor="w", fill="#625a4b",
+        self._pitch_id = self.create_text(left + 110, 28, anchor="w", fill="#405578",
                                           font=("Consolas", 10))
         self.create_text(right - 112, 28, text="延音踏板", fill="#625f57", anchor="e",
                          font=("Microsoft YaHei UI", 9))
@@ -419,7 +419,7 @@ class RecordingWaterfall(tk.Canvas):
             y = round(strike - age * (strike - top) / HISTORY)
             if age % 2 == 0:
                 self.create_text(left - 10, y, text=f"−{age}s", anchor="e",
-                                 fill="#858075", font=("Consolas", -11))
+                                 fill="#686358", font=("Consolas", -11))
         self._keyboard.draw_case(self, left, strike, right, key_end)
         self._key_canvas.place(x=left, y=strike-1, width=right-left, height=key_end-strike+1)
         self._key_items = self._keyboard.layout(0, 1, right-left, key_end-strike+1)

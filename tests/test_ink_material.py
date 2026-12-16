@@ -195,7 +195,9 @@ class NoteMaterialTest(unittest.TestCase):
         paper.put("#baafa1", to=(42, 12, 58, 28))
         plane.layout(0, 0, 360, 240, paper, (75,), ())
         mark, x, y = centered_mark(root)
-        spine = x + round(mark.width() * .055), y + mark.height() // 2
+        pad = round(mark.height() / 13)
+        body_width = mark.width() - 2 * pad
+        spine = x + pad + round(body_width * .055), y + mark.height() // 2
         probes = ((20, 20), (50, 20), (75, 20), spine)
 
         def contrast():

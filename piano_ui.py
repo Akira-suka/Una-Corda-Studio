@@ -89,7 +89,7 @@ class TakeProgress(tk.Canvas):
         self.fill = self.create_image(0, 0, anchor="nw")
         self.track = self.create_rectangle(0, 0, 0, 0, fill=EDGE, outline="")
         self.thumb = self.create_oval(0, 0, 0, 0, outline=PANEL)
-        self.caption = self.create_text(0, 0, anchor="e", fill=MUTED, font=self.caption_font)
+        self.caption = self.create_text(0, 0, anchor="e", fill=PAPER, font=self.caption_font)
         self.bind("<Configure>", lambda _: self.draw())
         self.bind("<Button-1>", self.drag)
         self.bind("<B1-Motion>", self.drag)
@@ -1307,7 +1307,7 @@ class Studio:
         self.rec_btn = button(self.rec_header, "●  录制", self.toggle_record, look="Record", width=10)
         self.rec_btn.pack(side="right")
         self.rec_time = ttk.Label(self.rec_header, textvariable=self.play_time,
-                                  foreground=PAPER, font=(MONO, 14))
+                                  foreground=RED, font=(MONO, 14))
 
         self.edit_header = ttk.Frame(page)
         self.edit_back = button(self.edit_header, "‹  返回演奏", self.toggle_workspace, look="Nav.Quiet")
@@ -1348,7 +1348,8 @@ class Studio:
         self.waterfall.pack(fill="both", expand=True)
         self.take_strip = tk.Frame(self.record_workspace, bg=PANEL, padx=12, pady=3)
         self.take_info = tk.StringVar(self.root)
-        label(self.take_strip, textvariable=self.take_info).pack(side="left")
+        self.take_label = label(self.take_strip, textvariable=self.take_info)
+        self.take_label.pack(side="left")
         self.take_play = self.play_button(self.take_strip, "回听", self.audition_take)
         self.take_edit = button(self.take_strip, "编辑", self.toggle_workspace)
         for widget in (self.take_edit, self.take_play):
@@ -1800,6 +1801,7 @@ class Studio:
             if self.recovered_document:
                 title = "已恢复录音"
             self.take_info.set(f"{title}{duration}  ·  {'未保存' if self.dirty else '已保存'}")
+            self.take_label.configure(fg=RED if self.dirty else MUTED)
             self.take_progress.auditioning = self.playing
             self.take_progress.set(self.take_progress.seconds if self.playing else self.take_cue, self.doc.duration)
             self.take_strip.pack(side="bottom", fill="x", before=self.waterfall)
